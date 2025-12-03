@@ -67,10 +67,10 @@ msg.header.stamp = rospy.Time.now()
 
 """
 这里选择消息的坐标系，一共有四种
-uint8 FRAME_LOCAL_NED=1
-uint8 FRAME_LOCAL_OFFSET_NED=7
-uint8 FRAME_BODY_NED=8
-uint8 FRAME_BODY_OFFSET_NED=9
+uint8 FRAME_LOCAL_NED=1 # 无人机解锁位置时 固定的点 （绝对坐标系）
+uint8 FRAME_LOCAL_OFFSET_NED=7 # 无人机当前位置 （相对坐标系）x的方向始终向北
+uint8 FRAME_BODY_NED=8 # 无人机自身位置实时为原点
+uint8 FRAME_BODY_OFFSET_NED=9 # 相对于上一时刻计算出的一个固定的世界坐标系
 """
 msg.coordinate_frame = PositionTarget.FRAME_LOCAL_NED
 # 比如用位置控制 + 速度前馈控制
